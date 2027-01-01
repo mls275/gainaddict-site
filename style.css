@@ -1,6 +1,61 @@
-body{font-family:-apple-system,system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem;line-height:1.55;color:#1d1d1f;background:#fff}
-header a{font-weight:700;text-decoration:none;color:inherit}
-h1{font-size:1.7rem}h2{font-size:1.2rem;margin-top:2rem}
-footer{margin-top:3rem;font-size:.9rem;color:#6e6e73}
-a{color:#0a58ca}
-@media (prefers-color-scheme:dark){body{color:#f5f5f7;background:#111}a{color:#6ea8fe}footer{color:#a1a1a6}}
+:root{color-scheme:dark;--ink:#f5f5f7;--accent:#68cbd9;--sub:#bcbfc3;--line:#323235;--surface:#1c1c1e}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1120px,90%);background:#0c0d0e;color:var(--ink);font:1.04rem/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid white;outline-offset:5px;border-radius:.3em}
+a:hover{text-decoration:underline}
+header,footer,.brand,nav{display:flex;align-items:center;gap:clamp(.85rem,3vw,2rem)}
+header,footer{justify-content:space-between;flex-wrap:wrap;padding:1.25rem 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:1.3rem;font-weight:730;letter-spacing:-.04em;gap:.55rem}
+.brand img{border-radius:24%}
+header a,footer a{text-decoration:none;color:inherit}
+nav a{padding:.6rem 0}
+nav{font-size:.96rem;font-weight:550;flex-wrap:wrap}
+header nav a:last-child,[aria-current]{color:var(--accent)}
+footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--sub)}
+main:not(.landing),.note{max-width:45rem;margin:4rem auto}
+main:not(.landing) p,main:not(.landing) li,p{color:var(--sub)}
+strong{color:var(--ink)}
+h1,h2{line-height:1.09;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.2vw,3.8rem)}
+h2{font-size:1.4rem;margin:2.2rem 0 .7rem}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%;padding:3.5rem 0 4rem}
+.eyebrow{display:flex;align-items:center;gap:.65rem;color:var(--accent);font-weight:600;letter-spacing:.025em;font-size:.95rem}
+.eyebrow:before{content:"";width:.55rem;height:.55rem;background:currentColor;border-radius:50%}
+.hero h1{font-size:clamp(2.4rem,5.75vw,5.1rem);letter-spacing:-.062em;line-height:1.03;margin:1.4rem 0}
+em{font-style:normal;color:var(--accent)}
+.hero section p{font-size:clamp(1.05rem,1.55vw,1.26rem);max-width:26em;margin:0 0 2rem;text-wrap:pretty}
+.cta{display:inline-flex;align-items:center;gap:1.3rem;padding:.95rem 1.65rem;background:var(--accent);color:#071d22;border-radius:2rem;text-decoration:none;font-weight:690}
+.cta:hover{background:#96e1ed;text-decoration:none}
+small,figcaption{display:block;color:var(--sub);margin-top:.95rem;font-size:.89rem}
+figure{margin:0;position:relative;text-align:center;isolation:isolate}
+figure:before{content:"";position:absolute;inset:2% -4%;z-index:-1;background:radial-gradient(closest-side,#29768177,transparent)}
+.phone{width:min(268px,84%);padding:7px;margin:auto;border-radius:16% / 8%;background:#030403;border:1px solid #76767a;box-shadow:0 20px 46px #0007,inset 0 0 0 2px #37373b}
+.phone img{width:100%;display:block;border-radius:14% / 6.6%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+article,aside{background:var(--surface);border:1px solid var(--line);padding:clamp(1.3rem,2.4vw,2rem);border-radius:1.7rem}
+article b{color:var(--accent);font-variant-numeric:tabular-nums}
+article h2{margin-top:1.2rem}
+article p,aside p{margin:.5rem 0 0;font-size:1rem}
+aside h2{margin:0 0 1.6rem;font-size:1.7rem}
+ol{list-style:none;padding:0;counter-reset:step;margin:0}
+ol li{counter-increment:step;position:relative;padding-left:3rem}
+ol li+li{margin-top:1.4rem}
+ol li:before{content:counter(step);position:absolute;left:0;top:.1rem;width:2rem;line-height:2rem;background:#433021;color:var(--accent);border-radius:50%;text-align:center;font-weight:700}
+.note{margin:1rem 0 0;max-width:47rem}
+@media(max-width:760px){
+.hero,.steps{grid-template-columns:1fr;gap:1rem}
+.hero{padding:2.6rem 0;gap:2.5rem}
+.hero h1{font-size:clamp(2rem,10.6vw,4.6rem)}
+.hero section p{margin-bottom:1.45rem}
+main:not(.landing){margin:2.75rem auto}
+footer{margin-top:2.75rem}
+.brand{font-size:1.1rem;gap:.4rem}
+.brand img{width:32px;height:32px}
+nav{font-size:.88rem}
+header{gap:.4rem;padding:.9rem 0}
+}
+@media(max-width:370px){header nav{width:100%;justify-content:space-between}}
+
+article b,ol li:before,.eyebrow{color:#f3a366}
