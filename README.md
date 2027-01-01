@@ -6,6 +6,8 @@ Bewusst minimal, damit es nichts anzugreifen gibt: nur HTML und CSS, kein JavaSc
 
 Änderungen nur über einen Commit auf `main`; der Branch ist geschützt (kein Force-Push, kein Löschen).
 
+Die Seiten gibt es auf Deutsch (Hauptordner) und Englisch (`en/`), umschaltbar oben im Menü. Inhaltliche Änderungen immer in beiden Sprachen.
+
 ## Veröffentlichen (einmalig)
 
 1. Platzhalter in `[ECKIGEN KLAMMERN]` sind ersetzt (`grep -n '\[[A-ZÄÖÜ -]*\]' *.html` findet nichts mehr).
