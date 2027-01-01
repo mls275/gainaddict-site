@@ -35,13 +35,15 @@ figure:before{content:"";position:absolute;inset:2% -4%;z-index:-1;background:ra
 .steps{display:grid;gap:2rem;max-width:47rem;margin-bottom:3rem}
 .hero.solo{grid-template-columns:1fr;padding-bottom:2rem}
 .join{max-width:47rem;margin-bottom:3rem}
+article{position:relative;padding-left:3.2rem}
 article h2{margin:0}
+article b,ol li:before{position:absolute;left:0;color:#f3a366;font-size:2rem;line-height:1;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 article p,.join p{margin:.5rem 0 0;font-size:1rem}
 .join h2{margin:0 0 1.6rem;font-size:1.7rem}
 ol{list-style:none;padding:0;counter-reset:step;margin:0}
-ol li{counter-increment:step;position:relative;padding-left:3rem}
+ol li{counter-increment:step;position:relative;padding-left:3.2rem}
 ol li+li{margin-top:1.4rem}
-ol li:before{content:counter(step);position:absolute;left:0;top:.1rem;width:2rem;line-height:2rem;background:#433021;color:var(--accent);border-radius:50%;text-align:center;font-weight:700}
+ol li:before{content:counter(step) ".";top:0}
 .note{margin:1rem 0 0;max-width:47rem}
 @media(max-width:760px){
 .hero{grid-template-columns:1fr;padding:2.6rem 0;gap:2.5rem}
@@ -55,4 +57,3 @@ nav{font-size:.88rem}
 header{gap:.4rem;padding:.9rem 0}
 }
 @media(max-width:370px){header nav{width:100%;justify-content:space-between}}
-ol li:before{color:#f3a366}
